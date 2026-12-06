@@ -42,6 +42,7 @@
     height: 100%;
     object-fit: contain;
     background: #000;
+    cursor: pointer;
   }
   .play {
     position: absolute;
@@ -72,7 +73,8 @@
 <body>
   <div class="stage">
     <video id="v" src="video.mp4" poster="poster.jpg"
-           autoplay muted playsinline preload="auto" loop
+           autoplay muted playsinline preload="auto"
+           title="Нажми, чтобы посмотреть снова"
            aria-label="Цветок растворяется в искрах, и появляется сердце из слов «я люблю тебя»"></video>
     <button class="play" id="play" type="button" aria-label="Воспроизвести">
       <span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
