@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>i &lt;3 u</title>
+<meta name="description" content="Цветок растворяется в искрах, и появляется сердце.">
+<meta property="og:title" content="i &lt;3 u">
+<meta property="og:description" content="Цветок растворяется в искрах, и появляется сердце.">
+<meta property="og:image" content="poster.jpg">
+<meta property="og:type" content="video.other">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23f07f9f' d='M16 28S4 20.5 4 12.5A6.5 6.5 0 0 1 16 8a6.5 6.5 0 0 1 12 4.5C28 20.5 16 28 16 28z'/%3E%3C/svg%3E">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #000;
+    overflow: hidden;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .stage {
+    position: relative;
+    width: min(100vw, 100vh);
+    width: min(100vw, 100dvh);
+    height: min(100vw, 100vh);
+    height: min(100vw, 100dvh);
+    background: #000;
+  }
+  video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+  }
+  .play {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    background: rgba(0, 0, 0, .35);
+    cursor: pointer;
+  }
+  .play.visible { display: flex; }
+  .play span {
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 190, 210, .55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  .play svg { width: 30px; height: 30px; margin-left: 4px; fill: #ffd3e0; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <video id="v" src="video.mp4" poster="poster.jpg"
+           autoplay muted playsinline preload="auto" loop
+           aria-label="Цветок растворяется в искрах, и появляется сердце из слов «я люблю тебя»"></video>
+    <button class="play" id="play" type="button" aria-label="Воспроизвести">
+      <span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+    </button>
+  </div>
+<script>
+  (function () {
+    var v = document.getElementById('v');
+    var btn = document.getElementById('play');
+
+    function tryPlay() {
+      var p = v.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(function () { btn.classList.add('visible'); });
+      }
+    }
+
+    v.addEventListener('playing', function () { btn.classList.remove('visible'); });
+    btn.addEventListener('click', function () {
+      btn.classList.remove('visible');
+      v.play();
+    });
+
+    // clicking the movie restarts it from the very beginning
+    v.addEventListener('click', function () {
+      v.currentTime = 0;
+      v.play();
+    });
+
+    tryPlay();
+  })();
+</script>
+</body>
+</html>
